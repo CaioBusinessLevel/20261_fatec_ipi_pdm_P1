@@ -14,7 +14,7 @@ const CapturaDados = (props) => {
   };
 
   const handleCalcular = () => {
-    // Coerção de tipos: garantindo que os inputs virem números para o cálculo (Apostila JS 1.3)
+    // Coerção de tipos: garantindo que os inputs virem números para o cálculo
     const P = parseFloat(dados.valorInicial);
     const A = parseFloat(dados.aporteMensal);
     const i = parseFloat(dados.taxaJuros) / 100;
@@ -23,7 +23,7 @@ const CapturaDados = (props) => {
     let montante = P;
 
     // Lógica para bater com o protótipo:
-    // O montante do mês anterior rende juros, e só então somamos o aporte.
+    // O montante do mês anterior rende juros, e só então somam o aporte.
     for (let mes = 1; mes <= n; mes++) {
       // 1. O que já estava investido rende juros
       montante = montante * (1 + i);
@@ -32,14 +32,14 @@ const CapturaDados = (props) => {
     }
 
     // Ajuste de precisão: No protótipo, o aporte do último mês não rende juros.
-    // A conta matemática exata para bater o valor do professor é:
+    // A conta matemática exata para bater o valor é:
     const valorFinal = P * Math.pow(1 + i, n) + A * ((Math.pow(1 + i, n) - 1) / i);
 
     const totalInvestido = P + (A * n);
     const jurosAcumulados = valorFinal - totalInvestido;
     const rentabilidade = (jurosAcumulados / totalInvestido) * 100;
 
-    // Organizando o resultado em um objeto JSON (Apostila JS 2.1)
+    // Organizando o resultado em um objeto JSON 
     const resultadoSimulacao = {
       valorFinal: valorFinal,
       jurosAcumulados: jurosAcumulados,
@@ -47,7 +47,7 @@ const CapturaDados = (props) => {
       rentabilidade: rentabilidade
     };
 
-    // Envia o JSON para o componente pai via props (Apostila React Props)
+    // Envia o JSON para o componente pai via props 
     props.aoCalcular(resultadoSimulacao);
   };
 
