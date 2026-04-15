@@ -22,7 +22,6 @@ const CapturaDados = (props) => {
 
     let montante = P;
 
-    // Lógica para bater com o protótipo:
     // O montante do mês anterior rende juros, e só então somam o aporte.
     for (let mes = 1; mes <= n; mes++) {
       // 1. O que já estava investido rende juros
